@@ -1,0 +1,37 @@
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Roles</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1>Lista de Roles</h1>
+
+<a th:href="@{/roles/nuevo}">Nuevo Rol</a>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="rol : ${roles}">
+            <td th:text="${rol.id}"></td>
+            <td th:text="${rol.nombre}"></td>
+            <td>
+                <a th:href="@{/roles/editar/{id}(id=${rol.id})}">Editar</a>
+                <a th:href="@{/roles/eliminar/{id}(id=${rol.id})}">Eliminar</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
